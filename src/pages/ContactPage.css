@@ -1,0 +1,314 @@
+/* ==========================================================================
+   Page 4: Contact Us & Google Maps Styles
+   ========================================================================== */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: clamp(2rem, 4.5vw, 3.75rem);
+  align-items: start;
+}
+
+/* WhatsApp Form Card */
+.contact-form-card {
+  background-color: var(--color-cream-card);
+  border: 1px solid var(--color-gold-hairline-strong);
+  border-radius: var(--radius-md);
+  padding: clamp(1.75rem, 3.8vw, 2.75rem);
+  box-shadow: var(--shadow-soft);
+}
+
+.contact-form-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid var(--color-sand-border);
+}
+
+.contact-form-card__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.8vw, 2.3rem);
+  color: var(--color-forest);
+}
+
+.contact-form-card__sub {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--color-stone);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.form-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-forest);
+}
+
+.form-label__req {
+  color: var(--color-gold-dark);
+  margin-left: 0.2rem;
+}
+
+.form-control {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.78rem 1rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--color-sand-border);
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-size: 0.95rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.form-control::placeholder {
+  color: var(--color-stone-light);
+}
+
+.form-control:hover {
+  border-color: var(--color-gold-hairline-strong);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-gold);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(200, 164, 93, 0.18);
+}
+
+.form-control--error {
+  border-color: #b43c2e;
+  background-color: #fff8f7;
+}
+
+textarea.form-control {
+  min-height: 132px;
+  resize: vertical;
+  line-height: 1.65;
+}
+
+select.form-control {
+  cursor: pointer;
+}
+
+.form-error {
+  font-size: 0.8rem;
+  color: #a63224;
+  font-weight: 500;
+}
+
+.form-submit-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+.form-whatsapp-note {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--color-stone-light);
+}
+
+/* Confirmation Notice */
+.form-confirmation {
+  margin-top: 1.35rem;
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(14, 41, 32, 0.05);
+  border: 1px solid var(--color-gold-hairline-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.form-confirmation__head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  color: var(--color-forest);
+  font-size: 0.95rem;
+}
+
+.form-confirmation__text {
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: var(--color-stone);
+}
+
+.form-confirmation__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Shop Details Column */
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.detail-card {
+  background-color: var(--color-forest);
+  color: var(--color-ivory);
+  border: 1px solid var(--color-gold-hairline-strong);
+  border-radius: var(--radius-md);
+  padding: clamp(1.6rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-shadow: var(--shadow-elevated);
+}
+
+.detail-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  color: var(--color-ivory);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-gold-hairline);
+}
+
+.detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.detail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+}
+
+.detail-item__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(200, 164, 93, 0.14);
+  border: 1px solid var(--color-gold-hairline);
+  color: var(--color-gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.detail-item__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.detail-item__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.detail-item__value {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--color-ivory-muted);
+}
+
+.detail-item__note {
+  font-size: 0.78rem;
+  color: var(--color-ivory-subtle);
+  margin-top: 0.2rem;
+}
+
+.detail-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-top: 0.4rem;
+}
+
+.hours-note-card {
+  background-color: var(--color-parchment);
+  border: 1px solid var(--color-sand-border);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.hours-note-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--color-forest);
+}
+
+.hours-note-card__text {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--color-stone);
+}
+
+/* Interactive Google Maps Embed Wrapper */
+.map-section__top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.map-wrapper {
+  width: 100%;
+  height: clamp(340px, 46vw, 480px);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-gold);
+  box-shadow: var(--shadow-elevated);
+  background-color: var(--color-forest-deep);
+}
+
+.map-wrapper iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+}
+
+@media (max-width: 960px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+}

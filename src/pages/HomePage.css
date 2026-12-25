@@ -1,0 +1,584 @@
+/* ==========================================================================
+   Page 1: Home Page Luxury Styles
+   ========================================================================== */
+
+/* 1. Full-Screen Atmospheric Hero */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--color-forest-deep);
+  color: var(--color-ivory);
+  overflow: hidden;
+  padding-top: var(--nav-height);
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% center;
+  transform: scale(1.03);
+  filter: brightness(0.84) saturate(1.05);
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      98deg,
+      rgba(9, 27, 21, 0.94) 0%,
+      rgba(14, 41, 32, 0.78) 44%,
+      rgba(14, 41, 32, 0.36) 76%,
+      rgba(9, 27, 21, 0.45) 100%
+    ),
+    linear-gradient(180deg, rgba(9, 27, 21, 0.42) 0%, transparent 28%, rgba(9, 27, 21, 0.82) 100%);
+}
+
+.hero__body {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+
+.hero__content {
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.45rem;
+}
+
+.hero__title {
+  font-size: var(--text-hero);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-ivory);
+}
+
+.hero__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--color-gold-light);
+}
+
+.hero__lead {
+  font-size: clamp(1rem, 1.45vw, 1.175rem);
+  line-height: 1.8;
+  color: var(--color-ivory-muted);
+  max-width: 54ch;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.hero__strip {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgba(200, 164, 93, 0.28);
+  background: rgba(9, 27, 21, 0.58);
+  backdrop-filter: blur(10px);
+}
+
+.hero__strip-inner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding-block: 1.25rem;
+}
+
+.hero__pillar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ivory-muted);
+}
+
+.hero__pillar-icon {
+  color: var(--color-gold);
+  flex-shrink: 0;
+}
+
+/* 2. Signature Tea Highlights */
+.highlights__top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.highlights__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.highlight-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-cream-card);
+  border: 1px solid var(--color-sand-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.highlight-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-gold-hairline-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.highlight-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--color-parchment);
+}
+
+.highlight-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease-luxury);
+}
+
+.highlight-card:hover .highlight-card__img {
+  transform: scale(1.06);
+}
+
+.highlight-card__badge {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  padding: 0.3rem 0.72rem;
+  border-radius: var(--radius-xs);
+  background: rgba(14, 41, 32, 0.88);
+  border: 1px solid rgba(200, 164, 93, 0.55);
+  color: var(--color-gold-light);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+
+.highlight-card__body {
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.75rem;
+}
+
+.highlight-card__elevation {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-gold-dark);
+}
+
+.highlight-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--color-forest);
+}
+
+.highlight-card__liquor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--color-stone);
+}
+
+.liquor-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.16);
+}
+
+.highlight-card__notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.15rem;
+}
+
+.note-pill {
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-parchment);
+  border: 1px solid var(--color-sand-border);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--color-forest);
+}
+
+.highlight-card__footer {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-sand-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-forest);
+  transition: color var(--transition-fast);
+}
+
+.highlight-card:hover .highlight-card__footer {
+  color: var(--color-gold-dark);
+}
+
+/* 3. The Art of Ceylon Tea Grades (Teaser) */
+.grades-teaser {
+  overflow: hidden;
+}
+
+.grades-teaser::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 86% 18%, rgba(200, 164, 93, 0.14) 0%, transparent 48%);
+  pointer-events: none;
+}
+
+.grades-teaser__layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 0.95fr 1.15fr;
+  gap: clamp(2.5rem, 5vw, 4.75rem);
+  align-items: center;
+}
+
+.grades-teaser__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.grades-teaser__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.grade-mini {
+  background: rgba(21, 56, 44, 0.74);
+  border: 1px solid var(--color-gold-hairline);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.grade-mini:hover {
+  border-color: var(--color-gold);
+  transform: translateY(-3px);
+}
+
+.grade-mini__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.grade-mini__code {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-gold-light);
+}
+
+.grade-mini__name {
+  font-size: 0.78rem;
+  color: var(--color-ivory-subtle);
+}
+
+.grade-mini__text {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--color-ivory-muted);
+}
+
+/* 4. Founder Spotlight */
+.founder-spotlight__grid {
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: center;
+}
+
+.founder-spotlight__frame {
+  position: relative;
+}
+
+.founder-spotlight__frame::after {
+  content: '';
+  position: absolute;
+  inset: 18px -16px -16px 18px;
+  border: 1px solid var(--color-gold-hairline-strong);
+  border-radius: var(--radius-md);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.founder-spotlight__frame > * {
+  position: relative;
+  z-index: 1;
+}
+
+.founder-spotlight__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.founder-spotlight__quote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-style: italic;
+  line-height: 1.48;
+  color: var(--color-forest);
+  padding-left: 1.35rem;
+  border-left: 2px solid var(--color-gold);
+}
+
+.founder-spotlight__body {
+  font-size: 0.975rem;
+  line-height: 1.82;
+  color: var(--color-stone);
+}
+
+.founder-spotlight__signoff {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-top: 0.35rem;
+}
+
+.founder-spotlight__sig-name {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--color-forest);
+}
+
+.founder-spotlight__sig-role {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-gold-dark);
+}
+
+/* 5. Google Reviews Showcase */
+.reviews-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.google-rating-pill {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  padding: 1rem 1.4rem;
+  background-color: var(--color-cream-card);
+  border: 1px solid var(--color-gold-hairline-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+}
+
+.google-rating-pill__score {
+  font-family: var(--font-serif);
+  font-size: 2.35rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-forest);
+}
+
+.google-rating-pill__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.stars-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--color-gold);
+}
+
+.google-rating-pill__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-stone);
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.review-card {
+  background-color: var(--color-cream-card);
+  border: 1px solid var(--color-sand-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.review-card:hover {
+  border-color: var(--color-gold-hairline-strong);
+  box-shadow: var(--shadow-soft);
+  transform: translateY(-4px);
+}
+
+.review-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.review-card__quote {
+  font-size: 0.92rem;
+  line-height: 1.72;
+  color: var(--color-charcoal);
+  flex: 1;
+}
+
+.review-card__tea {
+  align-self: flex-start;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-gold-dark);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-gold-subtle);
+}
+
+.review-card__author {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-sand-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.review-card__name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-forest);
+}
+
+.review-card__origin {
+  font-size: 0.78rem;
+  color: var(--color-stone-light);
+}
+
+.reviews-cta-row {
+  margin-top: clamp(2.25rem, 4vw, 3rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1120px) {
+  .highlights__grid,
+  .reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .grades-teaser__layout,
+  .founder-spotlight__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .founder-spotlight__frame {
+    max-width: 440px;
+    margin-inline: auto;
+  }
+
+  .hero__strip-inner {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .highlights__grid,
+  .reviews-grid,
+  .grades-teaser__cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .founder-spotlight__frame::after {
+    inset: 12px -8px -8px 12px;
+  }
+
+  .reviews-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
