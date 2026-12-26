@@ -63,7 +63,7 @@ export const Header: React.FC = () => {
       <header className={headerClass}>
         <div className="container site-header__inner">
           <Link to="/" className="site-logo" aria-label="Sun World Tea — Home">
-            <BrandEmblem size={38} />
+            <BrandEmblem size={46} />
             <span className="site-logo__text">
               <span className="site-logo__name">{SITE_CONFIG.brandName}</span>
               <span className="site-logo__sub">Ceylon Tea Boutique</span>
@@ -127,7 +127,7 @@ export const Header: React.FC = () => {
         <div>
           <div className="mobile-drawer__top">
             <Link to="/" className="site-logo" onClick={() => setDrawerOpen(false)}>
-              <BrandEmblem size={32} />
+              <BrandEmblem size={38} />
               <span className="site-logo__text">
                 <span className="site-logo__name" style={{ fontSize: '1.15rem' }}>
                   {SITE_CONFIG.brandName}

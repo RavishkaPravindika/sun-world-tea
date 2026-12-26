@@ -121,7 +121,7 @@
   line-height: 1.46;
   color: var(--color-forest);
   padding-left: 1.25rem;
-  border-left: 2px solid var(--color-gold);
+  border-left: 2.5px solid var(--color-crimson);
 }
 
 .owner-feature__text {
@@ -170,7 +170,7 @@
 }
 
 .pillar-card {
-  background: rgba(21, 56, 44, 0.72);
+  background: rgba(27, 92, 49, 0.68);
   border: 1px solid var(--color-gold-hairline);
   border-radius: var(--radius-md);
   padding: 1.75rem 1.55rem;
@@ -195,7 +195,7 @@
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: rgba(200, 164, 93, 0.14);
+  background: rgba(232, 193, 93, 0.16);
   border: 1px solid var(--color-gold-hairline-strong);
   display: flex;
   align-items: center;
@@ -206,7 +206,7 @@
 .pillar-card__num {
   font-family: var(--font-serif);
   font-size: 1.5rem;
-  color: rgba(200, 164, 93, 0.6);
+  color: rgba(245, 211, 112, 0.68);
 }
 
 .pillar-card__title {
@@ -252,9 +252,9 @@
   inset: 0;
   background: linear-gradient(
     95deg,
-    rgba(9, 27, 21, 0.94) 0%,
-    rgba(14, 41, 32, 0.78) 56%,
-    rgba(14, 41, 32, 0.45) 100%
+    rgba(11, 44, 23, 0.94) 0%,
+    rgba(18, 68, 36, 0.78) 56%,
+    rgba(18, 68, 36, 0.45) 100%
   );
 }
 

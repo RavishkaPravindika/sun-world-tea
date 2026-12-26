@@ -286,7 +286,7 @@ export const HomePage: React.FC = () => {
               <div className="google-rating-pill__meta">
                 <div className="stars-row" aria-label="5 out of 5 stars">
                   {[1, 2, 3, 4, 5].map((star) => (
-                    <Star key={star} size={15} fill="#C8A45D" stroke="#C8A45D" />
+                    <Star key={star} size={15} fill="#E8C15D" stroke="#E8C15D" />
                   ))}
                 </div>
                 <span className="google-rating-pill__label">
@@ -303,7 +303,7 @@ export const HomePage: React.FC = () => {
                 <div className="review-card__top">
                   <div className="stars-row" aria-label={`${review.rating} out of 5 stars`}>
                     {Array.from({ length: review.rating }).map((_, idx) => (
-                      <Star key={idx} size={14} fill="#C8A45D" stroke="#C8A45D" />
+                      <Star key={idx} size={14} fill="#E8C15D" stroke="#E8C15D" />
                     ))}
                   </div>
                   <GoogleGIcon size={16} />

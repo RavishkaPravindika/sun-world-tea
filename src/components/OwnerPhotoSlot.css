@@ -5,9 +5,9 @@
   border-radius: var(--radius-md);
   border: 1px solid var(--color-gold-hairline-strong);
   background:
-    radial-gradient(circle at 25% 18%, rgba(200, 164, 93, 0.16) 0%, transparent 52%),
-    radial-gradient(circle at 80% 86%, rgba(200, 164, 93, 0.12) 0%, transparent 50%),
-    linear-gradient(155deg, #15382c 0%, #0e2920 55%, #091b15 100%);
+    radial-gradient(circle at 25% 18%, rgba(245, 211, 112, 0.18) 0%, transparent 52%),
+    radial-gradient(circle at 80% 86%, rgba(52, 158, 60, 0.18) 0%, transparent 50%),
+    linear-gradient(155deg, #1b5c31 0%, #124424 55%, #0b2c17 100%);
   box-shadow: var(--shadow-elevated);
 }
 
@@ -42,7 +42,7 @@
   content: '';
   position: absolute;
   inset: 14px;
-  border: 1px solid rgba(200, 164, 93, 0.32);
+  border: 1px solid rgba(232, 193, 93, 0.36);
   border-radius: calc(var(--radius-md) - 6px);
   pointer-events: none;
 }
@@ -62,8 +62,8 @@
   gap: 0.45rem;
   padding: 0.32rem 0.78rem;
   border-radius: var(--radius-pill);
-  background: rgba(200, 164, 93, 0.15);
-  border: 1px solid rgba(200, 164, 93, 0.42);
+  background: rgba(232, 193, 93, 0.16);
+  border: 1px solid rgba(245, 211, 112, 0.46);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -86,8 +86,8 @@
   width: 68px;
   height: 68px;
   border-radius: 50%;
-  border: 1px solid rgba(200, 164, 93, 0.5);
-  background: rgba(200, 164, 93, 0.08);
+  border: 1px solid rgba(245, 211, 112, 0.55);
+  background: rgba(232, 193, 93, 0.1);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -117,7 +117,7 @@
   justify-content: space-between;
   gap: 0.75rem;
   padding-top: 0.85rem;
-  border-top: 1px solid rgba(200, 164, 93, 0.24);
+  border-top: 1px solid rgba(232, 193, 93, 0.28);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   color: var(--color-ivory-subtle);
@@ -129,7 +129,7 @@
   right: 0;
   bottom: 0;
   padding: 1.75rem 1.35rem 1.1rem;
-  background: linear-gradient(180deg, transparent 0%, rgba(9, 27, 21, 0.82) 100%);
+  background: linear-gradient(180deg, transparent 0%, rgba(11, 44, 23, 0.84) 100%);
   color: var(--color-ivory);
   font-size: 0.85rem;
   letter-spacing: 0.04em;

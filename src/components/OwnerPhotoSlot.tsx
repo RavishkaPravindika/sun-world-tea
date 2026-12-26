@@ -42,7 +42,7 @@ export const OwnerPhotoSlot: React.FC<OwnerPhotoSlotProps> = ({
               <Camera size={12} />
               <span>{slotLabel}</span>
             </span>
-            <BrandEmblem size={28} />
+            <BrandEmblem size={36} />
           </div>
 
           <div className="owner-slot__center">

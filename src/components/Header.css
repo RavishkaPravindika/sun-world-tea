@@ -7,7 +7,7 @@
   height: var(--nav-height);
   display: flex;
   align-items: center;
-  background-color: rgba(14, 41, 32, 0.94);
+  background-color: rgba(18, 68, 36, 0.95);
   border-bottom: 1px solid var(--color-gold-hairline);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -18,16 +18,16 @@
 }
 
 .site-header--hero-top {
-  background-color: rgba(14, 41, 32, 0.28);
-  border-bottom-color: rgba(200, 164, 93, 0.18);
+  background-color: rgba(11, 44, 23, 0.34);
+  border-bottom-color: rgba(232, 193, 93, 0.24);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
 
 .site-header--scrolled {
-  background-color: rgba(11, 33, 26, 0.97);
+  background-color: rgba(11, 44, 23, 0.97);
   border-bottom-color: var(--color-gold-hairline);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
 }
 
 .site-header__inner {
@@ -154,7 +154,7 @@
   height: 44px;
   border-radius: var(--radius-xs);
   border: 1px solid var(--color-gold-hairline);
-  background: rgba(200, 164, 93, 0.08);
+  background: rgba(232, 193, 93, 0.1);
   color: var(--color-ivory);
   cursor: pointer;
   transition: border-color var(--transition-fast), background-color var(--transition-fast);
@@ -162,7 +162,7 @@
 
 .menu-toggle:hover {
   border-color: var(--color-gold);
-  background: rgba(200, 164, 93, 0.16);
+  background: rgba(232, 193, 93, 0.2);
 }
 
 /* Mobile Drawer */
@@ -170,7 +170,7 @@
   position: fixed;
   inset: 0;
   z-index: 190;
-  background-color: rgba(6, 17, 13, 0.72);
+  background-color: rgba(7, 29, 15, 0.74);
   backdrop-filter: blur(6px);
   opacity: 0;
   pointer-events: none;
@@ -237,7 +237,7 @@
   align-items: center;
   justify-content: space-between;
   padding-block: 1rem;
-  border-bottom: 1px solid rgba(200, 164, 93, 0.16);
+  border-bottom: 1px solid rgba(232, 193, 93, 0.2);
   font-family: var(--font-serif);
   font-size: 1.65rem;
   font-weight: 500;

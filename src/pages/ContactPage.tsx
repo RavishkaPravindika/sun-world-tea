@@ -270,7 +270,7 @@ export const ContactPage: React.FC = () => {
             {lastWhatsAppUrl && (
               <div className="form-confirmation" role="status" aria-live="polite">
                 <div className="form-confirmation__head">
-                  <CheckCircle2 size={18} color="#0E2920" />
+                  <CheckCircle2 size={18} color="#124424" />
                   <span>Your WhatsApp message is ready!</span>
                 </div>
                 <p className="form-confirmation__text">

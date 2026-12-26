@@ -1,31 +1,50 @@
 /* ==========================================================================
-   Sun World Tea — Luxury Design Tokens
+   Sun World Tea — Official Brand Emblem Harmonized Design Tokens
+   Derived directly from the Sun World Tea circular emblem:
+   - Botanical Ceylon Tea Sprout & Leaf Greens (#124424, #1E6B34, #349E3C)
+   - Radiant Sun & Metallic Ring Golds (#B57A29, #E8C15D, #F5D370)
+   - Sun World Signature Crimson & Sun-Ray Ember (#C91E24, #E84B1A)
+   - Sunlit Warm Ivory & Highland Sky Accents (#FBF9F4, #1976C2)
    ========================================================================== */
 
 :root {
-  /* Core Brand Palette */
-  --color-forest: #0e2920;
-  --color-forest-deep: #091b15;
-  --color-forest-elevated: #15382c;
-  --color-forest-soft: #1d4739;
+  /* Core Brand Palette — Tea Leaf Emerald (derived from #1E6B34 / #277F3E / #349E3C) */
+  --color-forest: #124424;
+  --color-forest-deep: #0b2c17;
+  --color-forest-elevated: #1b5c31;
+  --color-forest-soft: #277f3e;
+  --color-leaf-vivid: #349e3c;
 
-  --color-ivory: #faf7f2;
-  --color-parchment: #f2ece1;
-  --color-cream-card: #fffdf9;
-  --color-sand-border: #e5dccb;
+  /* Sunlit Ivory & Warm Parchment Surfaces */
+  --color-ivory: #fbf9f4;
+  --color-parchment: #f3efe4;
+  --color-cream-card: #ffffff;
+  --color-sand-border: #e4decb;
 
-  --color-gold: #c8a45d;
-  --color-gold-light: #e0c486;
-  --color-gold-dark: #9c7b3b;
-  --color-gold-subtle: rgba(200, 164, 93, 0.14);
-  --color-gold-hairline: rgba(200, 164, 93, 0.34);
-  --color-gold-hairline-strong: rgba(200, 164, 93, 0.58);
+  /* Radiant Sun Gold (derived from emblem gold ring #B57A29 / #E8C15D / #F5D370) */
+  --color-gold: #e8c15d;
+  --color-gold-light: #f5d370;
+  --color-gold-dark: #a66c1f;
+  --color-gold-subtle: rgba(232, 193, 93, 0.16);
+  --color-gold-hairline: rgba(232, 193, 93, 0.38);
+  --color-gold-hairline-strong: rgba(232, 193, 93, 0.65);
 
-  --color-charcoal: #1e1e1e;
-  --color-stone: #5c5a55;
-  --color-stone-light: #827e76;
-  --color-ivory-muted: rgba(250, 247, 242, 0.78);
-  --color-ivory-subtle: rgba(250, 247, 242, 0.58);
+  /* Signature Sun World Crimson & Sun-Ray Ember (derived from #E31E24 / #E84B1A) */
+  --color-crimson: #c91e24;
+  --color-crimson-deep: #a3161b;
+  --color-ember: #e84b1a;
+  --color-crimson-subtle: rgba(201, 30, 36, 0.08);
+
+  /* Subtle Highland Sky Accent (derived from #1976C2 / #3B9BE0) */
+  --color-sky: #1976c2;
+  --color-sky-soft: rgba(59, 155, 224, 0.12);
+
+  /* Readable Neutrals Harmonized with Emerald */
+  --color-charcoal: #18241c;
+  --color-stone: #4e5b52;
+  --color-stone-light: #768279;
+  --color-ivory-muted: rgba(251, 249, 244, 0.84);
+  --color-ivory-subtle: rgba(251, 249, 244, 0.62);
 
   /* Typography */
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -48,7 +67,7 @@
   --gutter: clamp(1.25rem, 4vw, 2.75rem);
   --section-pad: clamp(4.25rem, 8vw, 7.5rem);
   --section-pad-sm: clamp(3rem, 5.5vw, 5rem);
-  --nav-height: 82px;
+  --nav-height: 86px;
 
   /* Radii & Shadows */
   --radius-xs: 4px;
@@ -57,9 +76,9 @@
   --radius-lg: 20px;
   --radius-pill: 999px;
 
-  --shadow-soft: 0 12px 34px rgba(14, 41, 32, 0.07);
-  --shadow-card: 0 16px 42px rgba(14, 41, 32, 0.09);
-  --shadow-elevated: 0 24px 60px rgba(9, 27, 21, 0.18);
+  --shadow-soft: 0 12px 34px rgba(18, 68, 36, 0.08);
+  --shadow-card: 0 16px 42px rgba(18, 68, 36, 0.11);
+  --shadow-elevated: 0 24px 60px rgba(11, 44, 23, 0.2);
   --shadow-dark: 0 24px 64px rgba(0, 0, 0, 0.32);
 
   /* Motion */
