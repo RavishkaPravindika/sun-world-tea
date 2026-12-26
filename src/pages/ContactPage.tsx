@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   CheckCircle2,
   Clock,
@@ -53,8 +53,10 @@ export const ContactPage: React.FC = () => {
     message: '',
   });
   const [errors, setErrors] = useState<FormErrors>({});
+  const [hasSubmitAttempt, setHasSubmitAttempt] = useState(false);
   const [lastWhatsAppUrl, setLastWhatsAppUrl] = useState<string | null>(null);
 
+  const confirmationRef = useRef<HTMLDivElement | null>(null);
   const mapReveal = useReveal();
 
   const validate = (draft: FormValues): FormErrors => {
@@ -73,10 +75,7 @@ export const ContactPage: React.FC = () => {
     return nextErrors;
   };
 
-  const handleChange = (
-    field: keyof FormValues,
-    value: string,
-  ) => {
+  const handleChange = (field: keyof FormValues, value: string) => {
     const updated = { ...values, [field]: value } as FormValues;
     setValues(updated);
     if (errors[field as keyof FormErrors]) {
@@ -86,10 +85,18 @@ export const ContactPage: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setHasSubmitAttempt(true);
     const validationErrors = validate(values);
     setErrors(validationErrors);
 
-    if (Object.keys(validationErrors).length > 0) {
+    const errorKeys = Object.keys(validationErrors) as (keyof FormErrors)[];
+    if (errorKeys.length > 0) {
+      // Smoothly bring the first invalid field into view on mobile viewports
+      const firstInvalidEl = document.getElementById(errorKeys[0]);
+      if (firstInvalidEl) {
+        firstInvalidEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        firstInvalidEl.focus({ preventScroll: true });
+      }
       return;
     }
 
@@ -107,7 +114,21 @@ export const ContactPage: React.FC = () => {
     const whatsappUrl = buildWhatsAppUrl(formattedMessage);
     setLastWhatsAppUrl(whatsappUrl);
 
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    // Reliable mobile + desktop launch: open in new tab, fall back cleanly if mobile blocks popups
+    const openedTab = window.open(whatsappUrl, '_blank');
+    if (openedTab) {
+      try {
+        openedTab.opener = null;
+      } catch {
+        // Ignore cross-origin opener assignment errors
+      }
+    } else {
+      window.location.assign(whatsappUrl);
+    }
+
+    window.setTimeout(() => {
+      confirmationRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 80);
   };
 
   const handleReset = () => {
@@ -118,12 +139,15 @@ export const ContactPage: React.FC = () => {
       message: '',
     });
     setErrors({});
+    setHasSubmitAttempt(false);
     setLastWhatsAppUrl(null);
   };
 
   const directWhatsAppUrl = buildWhatsAppUrl(
     'Hello Sun World Tea! I would love to inquire about visiting your boutique or learning more about your Ceylon teas.',
   );
+
+  const errorCount = Object.values(errors).filter(Boolean).length;
 
   return (
     <>
@@ -194,6 +218,7 @@ export const ContactPage: React.FC = () => {
                     id="contactInfo"
                     name="contactInfo"
                     type="text"
+                    inputMode="text"
                     autoComplete="email"
                     placeholder="e.g. you@email.com or +94 77..."
                     value={values.contactInfo}
@@ -252,6 +277,13 @@ export const ContactPage: React.FC = () => {
                 )}
               </div>
 
+              {hasSubmitAttempt && errorCount > 0 && (
+                <div className="form-error-summary" role="alert">
+                  Please check the highlighted {errorCount === 1 ? 'field' : 'fields'} above before
+                  opening WhatsApp.
+                </div>
+              )}
+
               <div className="form-submit-row">
                 <button type="submit" className="btn btn--forest" style={{ width: '100%' }}>
                   <Send size={15} />
@@ -260,7 +292,7 @@ export const ContactPage: React.FC = () => {
                 <p className="form-whatsapp-note">
                   <MessageCircle size={15} />
                   <span>
-                    Opens WhatsApp in a new tab with your formatted inquiry addressed to{' '}
+                    Opens WhatsApp with your formatted inquiry addressed to{' '}
                     {SITE_CONFIG.phoneDisplay}.
                   </span>
                 </p>
@@ -268,14 +300,19 @@ export const ContactPage: React.FC = () => {
             </form>
 
             {lastWhatsAppUrl && (
-              <div className="form-confirmation" role="status" aria-live="polite">
+              <div
+                ref={confirmationRef}
+                className="form-confirmation"
+                role="status"
+                aria-live="polite"
+              >
                 <div className="form-confirmation__head">
                   <CheckCircle2 size={18} color="#124424" />
                   <span>Your WhatsApp message is ready!</span>
                 </div>
                 <p className="form-confirmation__text">
-                  We opened WhatsApp in a new tab with your details. If your browser blocked the
-                  pop-up, click the button below to launch the chat directly.
+                  We prepared your WhatsApp inquiry. If WhatsApp did not open automatically, tap the
+                  button below to launch the chat directly.
                 </p>
                 <div className="form-confirmation__actions">
                   <a
@@ -354,10 +391,7 @@ export const ContactPage: React.FC = () => {
                   </span>
                   <div className="detail-item__body">
                     <span className="detail-item__label">Email</span>
-                    <a
-                      href={`mailto:${SITE_CONFIG.email}`}
-                      className="detail-item__value"
-                    >
+                    <a href={`mailto:${SITE_CONFIG.email}`} className="detail-item__value">
                       {SITE_CONFIG.email}
                     </a>
                   </div>
@@ -383,7 +417,7 @@ export const ContactPage: React.FC = () => {
                   style={{ width: '100%' }}
                 >
                   <Navigation size={15} />
-                  <span>Get Directions / View on Google Maps</span>
+                  <span>Get Directions on Google Maps</span>
                 </a>
               </div>
             </div>

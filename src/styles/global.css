@@ -23,7 +23,13 @@ body {
   line-height: 1.7;
   color: var(--color-charcoal);
   background-color: var(--color-ivory);
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+.site-shell {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 img,
@@ -236,12 +242,15 @@ p {
   justify-content: center;
   gap: 0.65rem;
   min-height: 48px;
-  padding: 0.85rem 1.85rem;
+  max-width: 100%;
+  padding: 0.85rem 1.75rem;
   border-radius: var(--radius-xs);
   font-family: var(--font-sans);
   font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
+  line-height: 1.35;
+  text-align: center;
   text-transform: uppercase;
   border: 1px solid transparent;
   cursor: pointer;
@@ -251,7 +260,29 @@ p {
     border-color var(--transition-fast),
     transform var(--transition-fast),
     box-shadow var(--transition-fast);
-  white-space: nowrap;
+  white-space: normal;
+}
+
+.btn svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .btn {
+    padding: 0.85rem 1.25rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+  }
+
+  .kicker {
+    letter-spacing: 0.16em;
+    gap: 0.55rem;
+  }
+
+  .kicker::before,
+  .section-header--center .kicker::after {
+    width: 18px;
+  }
 }
 
 .btn:hover {

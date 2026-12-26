@@ -196,13 +196,17 @@
   flex-direction: column;
   justify-content: space-between;
   transform: translateX(100%);
-  transition: transform var(--transition-base);
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform var(--transition-base), visibility var(--transition-base);
   box-shadow: -16px 0 48px rgba(0, 0, 0, 0.45);
   overflow-y: auto;
 }
 
 .mobile-drawer--open {
   transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .mobile-drawer__top {

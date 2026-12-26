@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 
 /**
  * Lightweight IntersectionObserver hook for subtle luxury reveal-on-scroll animations.
+ * Uses a low threshold and positive bottom margin so tall mobile sections always reveal reliably.
  */
-export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.12) {
+export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.01) {
   const ref = useRef<T | null>(null);
   const [visible, setVisible] = useState(false);
 
@@ -25,7 +26,7 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.
           }
         });
       },
-      { threshold, rootMargin: '0px 0px -36px 0px' },
+      { threshold, rootMargin: '0px 0px 40px 0px' },
     );
 
     observer.observe(node);
